@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("lhq-theme")||"auto"}catch(e){}</script>
+<title>Life HQ</title>
+<meta name="claude:search" content="A personal life dashboard combining a sticker business, wedding prep and an HDB renovation. Home is a colour-coded monthly calendar; a Today tab holds an adjustable daily schedule; a to-do tab lists tasks. Saved in the browser, with backup and calendar file import and export. Looks like a clean planner app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fdf8f1;--side:#fbf3e8;--card:#fffefb;--ink:#3f342c;--mute:#8c7f73;--line:#f0e4d6;--acc:#d9482b;--onacc:#fff;--chip:#fbf0dc;--sun:#fde9a0;--bad:#c4506a;--text:var(--ink);--mut:var(--mute);--accbg:var(--acc);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+[data-theme=sage]{--bg:#f6f8f1;--side:#edf2e4;--card:#fdfefb;--ink:#2b3a2a;--mute:#6f7c69;--line:#dfe7d3;--acc:#4f7a4a;--chip:#eaf1dc;--sun:#e4ecbf}
+[data-theme=blush]{--bg:#fff7f6;--side:#fdeceb;--card:#fffdfd;--ink:#4a2f35;--mute:#8f6f76;--line:#f4dcdc;--acc:#c4506a;--chip:#fdeaec;--sun:#fbdde2}
+[data-theme=sky]{--bg:#f4f8fc;--side:#e9f1f9;--card:#fdfeff;--ink:#27384a;--mute:#66798c;--line:#dbe6f0;--acc:#3a76b5;--chip:#e6f0fa;--sun:#d6e7f7}
+[data-theme=lavender]{--bg:#f9f6fd;--side:#f0eafa;--card:#fefdff;--ink:#3a3150;--mute:#7a7090;--line:#e6dff3;--acc:#7a5cc0;--chip:#eee7f9;--sun:#e4d9f6}
+[data-theme=mono]{--bg:#fafafa;--side:#f2f2f2;--card:#fff;--ink:#1f1f1f;--mute:#767676;--line:#e6e6e6;--acc:#1f1f1f;--chip:#f0f0f0;--sun:#ececec}
+[data-theme=night]{--bg:#211c18;--side:#1b1714;--card:#2b251f;--ink:#f4ece2;--mute:#b3a596;--line:#40372e;--acc:#ff8a6b;--onacc:#2b140d;--chip:#3a3127;--sun:#5c4c1f;--bad:#f08aa0}
+@media (prefers-color-scheme:dark){[data-theme=auto]{--bg:#211c18;--side:#1b1714;--card:#2b251f;--ink:#f4ece2;--mute:#b3a596;--line:#40372e;--acc:#ff8a6b;--onacc:#2b140d;--chip:#3a3127;--sun:#5c4c1f;--bad:#f08aa0}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter",-apple-system,"Segoe UI",system-ui,sans-serif;letter-spacing:-.005em}
+h1,h2,h3,b,.v,#mt,.dn{font-weight:600;letter-spacing:-.02em}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:20px;margin:0;padding-left:10px}
+aside .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding:0 10px}
+.themes{display:flex;gap:7px;flex-wrap:wrap}
+.themes button{width:20px;height:20px;padding:0;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.themes button[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}
+#nav{display:flex;flex-direction:column;gap:2px}
+#nav small{color:var(--mute);font-size:11px;padding:12px 12px 4px}
+#nav button{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 12px;background:transparent;color:var(--mute);font-weight:500;font-size:14px}
+#nav button:hover{background:var(--chip);color:var(--ink)}
+#nav button.on{background:var(--sun);color:var(--ink)}
+#nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
+main{padding:20px 28px 56px;width:100%;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.top h2{margin:0;font-size:24px}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,input,select,textarea{font:inherit;min-width:0}
+button{cursor:pointer;border:0;border-radius:8px;padding:7px 14px;background:var(--acc);color:var(--onacc);font-weight:500}
+button:hover{filter:brightness(.95)}
+button.ghost,button.g,.row button,.head button,.frow button.ghost{background:transparent;color:var(--mute);padding:6px 10px}
+button.ghost:hover,button.g:hover,.row button:hover,.head button:hover{background:var(--chip);color:var(--ink);filter:none}
+input,select,textarea{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=search]{width:210px}
+textarea{width:100%;min-height:110px;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;resize:vertical;margin-top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card{padding:12px 0;margin-bottom:12px}
+details.card{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}details>summary{cursor:pointer;padding:2px 0}
+.pill{font-size:12px;color:var(--mute);padding:3px 10px;border-radius:99px;background:var(--chip)}
+.mut{color:var(--mute);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:28px;margin-bottom:16px}.stats .card{margin:0}
+.k{font-size:12px;color:var(--mute)}.v{font-size:22px;margin-top:2px}
+.add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0}.add .ti{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.fp{background:var(--chip);color:var(--ink);font-size:12px;padding:4px 12px;border-radius:99px}.fp.off{opacity:.4}
+.fp i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid var(--line)}
+.tab{display:none}.tab.on{display:block}
+.head{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}.head h2{margin:0;min-width:160px;text-align:center;font-size:16px}
+.gh,.wk{display:grid;grid-template-columns:34px repeat(7,minmax(0,1fr))}
+.gh div{font-size:11px;color:var(--mute);text-align:center}.wk{margin-top:0}.wl{align-self:center;font-size:11px;color:var(--mute);text-align:center}
+.day{cursor:pointer;min-height:84px;padding:4px;background:var(--card);border:0 solid var(--line);border-bottom-width:1px}
+.day.x{opacity:.45}.day.today{background:var(--chip)}.day.sel{box-shadow:inset 0 0 0 2px var(--acc)}.day.over{outline:2px dashed var(--acc);outline-offset:-2px}
+.dn{font-size:12px}.day.today .dn{color:var(--acc)}
+.ev{display:block;font-size:11px;border-radius:8px;padding:1px 6px;margin:0 5px;color:#4a4458;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;height:18px;line-height:16px;position:relative;z-index:2;cursor:grab}
+.ev.cl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}.ev.cr{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.ev.done{text-decoration:line-through;opacity:.6}
+.dc{display:flex;align-items:center;gap:8px;margin:6px 0}.dc .c{flex:1;border-radius:8px;padding:3px 8px;font-size:13px;color:#4a4458}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 0 8px 10px;border-bottom:1px solid var(--line)}
+.row .ti{flex:1 1 150px}.row .h{font-size:12px;color:var(--mute);cursor:grab}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);padding:0}
+.row.lk input,.row.lk select,.row.lk button,.row.lk .sw{pointer-events:none;opacity:.55}
+.row.over{outline:2px dashed var(--acc)}.row.drag{opacity:.4}
+.frow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.sw{display:inline-block;width:18px;height:18px;border-radius:50%;cursor:pointer;border:1px solid var(--line)}
+.hero{background:var(--sun);border-radius:10px;display:flex;justify-content:space-between;align-items:flex-end;overflow:hidden;min-height:160px;margin-bottom:14px}
+.hero div{padding:28px;align-self:center}.hero h3{margin:0;font-size:32px}.hero p{margin:4px 0 0}.hero svg{width:min(48%,380px);flex:none}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
+.week button{background:transparent;color:var(--mute);border-radius:10px;padding:8px 2px;line-height:1.2;font-size:12px}
+.week button:hover{background:var(--chip);filter:none}.week button.on{background:var(--sun);color:var(--ink)}.week b{display:block;font-size:16px}
+#wkx{grid-template-columns:28px repeat(7,1fr) 28px}#wkx button[data-w]{padding:0}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.areas div{border-radius:8px;padding:12px 14px;color:#3f342c}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 28px}
+.two>.card{margin:0;border-top:1px solid var(--line)}.two .week{margin:0;gap:4px}.two .week button:not(.on){background:var(--chip)}
+.two>.card.note{background:var(--sun);border:0;border-radius:10px;padding:14px}
+.card.quick{background:var(--sun);border-radius:10px;padding:14px}.quick .add{margin-top:8px}
+.ttl{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+progress{width:100%;accent-color:var(--acc)}
+.li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.li span:nth-child(2){flex:1}
+.li i{width:10px;height:10px;border-radius:50%;flex:none}
+@media (max-width:760px){
+ .wrap{display:block}aside{position:static;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line);gap:8px}
+ #nav{flex-direction:row;overflow-x:auto}#nav small{display:none}#nav button{white-space:nowrap}
+ aside .foot{flex-direction:row;align-items:center;justify-content:space-between;margin-top:0;padding:0 4px}
+ main{padding:16px 12px 40px}.hero svg{width:38%}.hero div{padding:18px}.hero h3{font-size:24px}.week{gap:4px}
+ #wkx{grid-template-columns:18px repeat(7,1fr) 18px;gap:3px}input[type=search]{width:100%}.stats{gap:14px}}
+</style>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fdf8f1"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Life HQ">
+</head>
+<body>
+<div class="wrap">
+<aside><h1>Life HQ</h1><nav id="nav"><small>Planner</small><button data-t="home" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10H3z"/></svg>Overview</button><button data-t="todo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>To-do list</button><button data-t="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Calendar</button><button data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l4 2"/></svg>Daily schedule</button><button data-t="goals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>Goals</button><button data-t="habits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 11-3-6M17 2v5h-5"/></svg>Habits</button><button data-t="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3 11v2h6v-2a6 6 0 00-3-11z"/></svg>Ideas</button><small>Settings</small><button data-t="bak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18h11a4 4 0 000-8 6 6 0 00-11-1 4.5 4.5 0 000 9z"/></svg>Sync &amp; backup</button></nav><div class="foot"><div class="themes" id="themes"></div><span id="gst" class="pill">Saved in this browser</span></div></aside>
+<main>
+<div class="top"><h2 id="pt">Overview</h2><div class="tools"><input id="q" type="search" placeholder="Search planner" aria-label="Search planner"><button id="syn" class="ghost">Sync Google</button> <button id="plus">+ Add item</button></div></div>
+<div class="card" id="found" hidden></div>
+<div class="card add" id="add" hidden>
+<input class="ti" id="a-t" placeholder="Add something…">
+<select id="a-k"><option value="event">Event / block</option><option value="task">To-do</option></select>
+<select id="a-a"></select>
+<input type="date" id="a-d" title="Start date"><input type="date" id="a-ed" title="End date (for multi-day events)"><input type="time" id="a-s"><input type="time" id="a-e">
+<button id="a-b">Add</button>
+</div>
+<div class="chips" id="chips" hidden></div>
+<div class="mut" id="note" style="margin:-4px 0 10px" hidden>Open each dashboard’s shared file under Sync &amp; backup to bring its dates in. Changes you make here are saved back to that dashboard.</div>
+<div class="tab on" id="t-home"><div class="hero"><div><h3><span id="hello">Hello</span> <span style="color:var(--acc)">♥</span></h3><p id="hd"></p></div><svg viewBox="0 0 380 160" aria-hidden="true"><circle cx="320" cy="40" r="20" fill="#f6b73c"/><path d="M0 160Q120 70 250 125T380 105V160Z" fill="#9cc46b"/><g stroke="#4f7a3a" stroke-width="4"><path d="M95 145V112M140 142V98M290 140V104"/></g><g fill="#e4573d"><path d="M83 98l6 6 6-9 6 9 6-6v10a12 12 0 01-24 0z"/><circle cx="290" cy="100" r="11"/></g><g fill="#fffefb"><circle cx="140" cy="86" r="10"/><circle cx="130" cy="97" r="10"/><circle cx="150" cy="97" r="10"/><circle cx="140" cy="106" r="10"/></g><circle cx="140" cy="96" r="7" fill="#f6b73c"/></svg></div><div class="week" id="wkx"></div><div class="areas" id="arx"></div><div class="two"><div class="card"><b>To-do list</b><div id="htd"></div></div><div class="card"><b>Schedule</b><div id="hsc"></div></div></div><div class="stats" id="stats"></div></div>
+<div class="tab" id="t-cal"><div class="card quick"><b>Quick add</b><div class="add"><input class="ti" id="qa" placeholder="Something for the selected day"><button id="qb">Review</button></div></div><div class="card"><div class="head"><button id="pv" aria-label="Previous month">‹</button><h2 id="mt"></h2><button id="nx" aria-label="Next month">›</button><button id="ctoday">Today</button><button id="cedit" style="margin-left:auto">Edit</button></div><div id="gr"></div><h3 id="dl-h" style="margin:14px 0 4px;font-size:16px;font-weight:800"></h3><div id="dl"></div></div></div>
+<div class="tab" id="t-today"><div class="card"><div class="head"><button id="dp">‹</button><b id="td-h"></b><button id="dn">›</button></div><div class="mut" style="margin-bottom:8px">Edit any time or date in place. Use −30m and +30m to nudge a block, Swap to trade times with the row above, or drag a row onto another row or a calendar day.</div><div id="td"></div></div></div>
+<div class="tab" id="t-todo"><div class="card" id="tl"></div></div>
+<div class="tab" id="t-goals"><div class="card add"><input class="ti" id="goals-t" placeholder="A goal you’re working towards"><button data-x="goals">Add</button></div><div id="goals-l" class="two"></div></div>
+<div class="tab" id="t-habits"><div class="card add"><input class="ti" id="habits-t" placeholder="A habit to build"><button data-x="habits">Add</button></div><div id="habits-l" class="two"></div></div>
+<div class="tab" id="t-ideas"><div class="card add"><input class="ti" id="ideas-t" placeholder="Jot down an idea"><button data-x="ideas">Add</button></div><div id="ideas-l" class="two"></div></div>
+<div class="tab" id="t-bak"><details class="card" id="sf" open><summary><b>Shared file</b> <span id="hqpill" class="pill">Not connected</span></summary>
+<p class="mut" id="cmsg">Life HQ saves your items, goals, habits, ideas and theme in one file in Google Drive, so your phone and computer always match. Create it once, then use find shared file on your other devices.</p>
+<div class="frow"><input id="dvcid" placeholder="Google client ID (ends .apps.googleusercontent.com)" style="flex:1;min-width:220px"><button id="dv-new">Sign in &amp; create file</button><button id="dv-find" class="ghost">Sign in &amp; find shared file</button></div>
+<div class="frow"><button id="b-new" class="ghost">Create shared file</button><button id="b-open" class="ghost">Open existing file</button><button id="b-rec" hidden>Reconnect</button><button id="b-rel" class="ghost" hidden>Reload now</button></div></details>
+<div class="card"><b>Linked dashboards</b><p class="mut">Wedding, MoomooDraws and your reno app each keep their own file in Google Drive. Life HQ reads them every few seconds and saves your changes back, so dates match everywhere.</p><div class="frow"><button id="dv-dash" class="ghost">Find my dashboards in Drive</button><span class="mut" id="dvmsg"></span></div><div id="lf"></div></div><div class="card"><b>Backup</b><p class="mut">Your data lives in this browser only. Export a backup now and then so clearing browser data cannot wipe it.</p>
+<div class="add"><button id="ex">Export</button><button id="cp" class="g">Copy</button><button id="dlf" class="g">Download file</button><button id="im" class="g">Import from text</button><input type="file" id="fi" accept=".json,.ics,.txt"></div>
+<textarea id="bk" placeholder="Export shows your backup here. To restore, paste a backup here and press Import from text, or choose a file." style="width:100%;min-height:110px;margin-top:8px;font:12px ui-monospace,Menlo,monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px"></textarea></div>
+<div class="card"><b>Google Calendar</b><p class="mut">The Sync Google button does this live when Google Calendar is connected to your Claude account. Otherwise, calendar files carry events only, not to-dos. To send events to Google, export a calendar file and import it in Google Calendar settings. To bring Google events in, export from Google and choose the .ics file here.</p>
+<div class="add"><button id="xi" class="g">Export calendar file (.ics)</button></div></div></div>
+
+</main>
+</div>
+<script>
+var AREAS={sticker:["Stickers","#fbd3bd"],wedding:["Wedding","#fbeab0"],hdb:["HDB reno","#c3dcf3"],other:["Other","#e3d4f5"]},PAL=["","#fbd3bd","#f8c8d8","#e3d4f5","#c3dcf3","#c9ead6","#fbeab0"];
+function colr(i){return i.color||(AREAS[i.area]||AREAS.other)[1]}
+function wkn(s){var t=new Date(s+"T12:00:00"),d=new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())),n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);return Math.ceil(((d-new Date(Date.UTC(d.getUTCFullYear(),0,1)))/864e5+1)/7)}
+var G="Google Calendar",editMode=false,items=[],hidden={},sel,view=new Date(),tab="home",db,mcp,col,loaded=false,busy=false,timer;
+function $(i){return document.getElementById(i)}
+function p(n){return(n<10?"0":"")+n}
+function ds(d){return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function addD(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return ds(d)}
+function lk(i){return!!i.ro||/;id=/.test(i.desc||"")}
+function dayDiff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function tm(s){if(!s)return null;var a=s.split(":");return +a[0]*60+ +a[1]}
+function ft(m){return p(Math.floor(m/60))+":"+p(m%60)}
+var today=ds(new Date());sel=today;
+function aopts(v){return Object.keys(AREAS).map(function(k){return'<option value="'+k+'"'+(k===v?" selected":"")+">"+AREAS[k][0]+"</option>"}).join("")}
+function gst(t){$("gst").textContent=t}
+function vis(){return items.filter(function(i){return!hidden[i.area]})}
+function sorted(a){return a.slice().sort(function(x,y){return(x.start||"").localeCompare(y.start||"")||(x.title||"").localeCompare(y.title||"")})}
+function row(i){var L=lk(i),dz=i.src?" disabled":"",hs=!i.src||i.src==="hdb";return'<div class="row'+(L?" lk":"")+'" data-r="1"'+(L?' title="Managed in its own dashboard. Edit it there."':"")+' style="border-left:4px solid '+colr(i)+'" data-id="'+esc(i.id)+'"><span class="h" draggable="true" data-h="1" title="Drag onto another row to swap times, or onto a calendar day to move it">Drag</span>'+(i.kind==="task"?'<input type="checkbox" data-f="done"'+(i.done?" checked":"")+">":"")+(i.ro?'<span class="pill">From dashboard</span>':L?'<span class="pill">Synced</span>':"")+'<input class="ti" data-f="title" value="'+esc(i.title)+'"><input type="date" data-f="date" title="Start date" value="'+esc(i.date)+'"><input type="date" data-f="endDate" title="End date (multi-day)" value="'+esc(i.endDate||"")+'"><input type="time" data-f="start"'+dz+' value="'+esc(i.start)+'"><input type="time" data-f="end"'+dz+' value="'+esc(i.end)+'"><select data-f="area"'+dz+'>'+aopts(i.area)+'</select>'+(hs?PAL.map(function(p){return'<i class="sw" data-sw="'+p+'" style="background:'+(p||"var(--card)")+'" title="Colour"></i>'}).join("")+'<button data-a="e-">−1d</button><button data-a="e+">+1d</button>':"")+'<button data-a="up">−30m</button><button data-a="dn">+30m</button><button data-a="sw">Swap</button><button data-a="nd">Next day</button><button data-a="del">✕</button></div>'}
+function render(){
+ renderHome();
+ var t7=addD(today,7),op=items.filter(function(i){return i.kind==="task"&&!i.done}),od=op.filter(function(i){return i.date<today}).length;
+ $("stats").innerHTML=[["Today",items.filter(function(i){return i.date<=today&&(i.endDate||i.date)>=today}).length],["Next 7 days",items.filter(function(i){return i.date>today&&i.date<=t7}).length],["Open to-dos",op.length],["Overdue to-dos",od]].map(function(a){return'<div class="card"><div class="k">'+a[0]+'</div><div class="v"'+(a[0]==="Overdue to-dos"&&a[1]?' style="color:var(--bad)"':"")+">"+a[1]+"</div></div>"}).join("");
+ $("chips").innerHTML=Object.keys(AREAS).map(function(k){return'<button class="fp'+(hidden[k]?" off":"")+'" data-c="'+k+'"><i style="background:'+AREAS[k][1]+'"></i>'+AREAS[k][0]+"</button>"}).join("");
+ var y=view.getFullYear(),m=view.getMonth(),h="",v=vis(),first=ds(new Date(y,m,1)),pad=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),nw=Math.ceil((pad+dim)/7);
+ $("mt").textContent=view.toLocaleString("en",{month:"long",year:"numeric"});
+ h='<div class="gh"><div>Wk</div>'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(function(d){return"<div>"+d+"</div>"}).join("")+"</div>";
+ for(var w=0;w<nw;w++){var ws=addD(first,w*7-pad),we=addD(ws,6),segs=[];
+  v.forEach(function(i){var a=i.date,b=i.endDate>i.date?i.endDate:i.date;if(b<ws||a>we)return;segs.push({i:i,a:Math.max(0,dayDiff(ws,a)),b:Math.min(6,dayDiff(ws,b)),cl:a<ws,cr:b>we})});
+  segs.sort(function(p,q){return p.a-q.a||(q.b-q.a)-(p.b-p.a)||(p.i.start||"").localeCompare(q.i.start||"")});
+  var lanes=[];segs.forEach(function(g){var l=0;while(lanes[l]!==undefined&&lanes[l]>=g.a)l++;lanes[l]=g.b;g.l=l});
+  var L=Math.max(3,lanes.length);
+  h+='<div class="wk" data-w="'+ws+'" style="grid-template-rows:22px repeat('+L+',20px)"><div class="wl" style="grid-column:1;grid-row:1/span '+(L+1)+'">W'+wkn(ws)+"</div>";
+  for(var c=0;c<7;c++){var s=addD(ws,c),dd=new Date(s+"T12:00:00");h+='<div class="day'+(s===sel?" sel":"")+(s===today?" today":"")+(dd.getMonth()!==m?" x":"")+'" data-d="'+s+'" style="grid-column:'+(c+2)+";grid-row:1/span "+(L+1)+'"><div class="dn">'+dd.getDate()+"</div></div>"}
+  segs.forEach(function(g){var i=g.i;h+='<span class="ev'+(i.done?" done":"")+(g.cl?" cl":"")+(g.cr?" cr":"")+'" draggable="'+(lk(i)?"false":"true")+'" data-ev="'+esc(i.id)+'" title="'+esc(i.title)+'" style="grid-column:'+(g.a+2)+"/"+(g.b+3)+";grid-row:"+(g.l+2)+";background:"+colr(i)+'">'+esc((g.cl?"‹ ":"")+i.title+(g.cr?" ›":""))+"</span>"});
+  h+="</div>"}
+ $("gr").innerHTML=h;$("cedit").textContent=editMode?"Done":"Edit";
+ var dayI=sorted(v.filter(function(i){return i.date<=sel&&(i.endDate||i.date)>=sel}));
+ $("dl-h").textContent=new Date(sel+"T12:00:00").toLocaleDateString("en",{weekday:"long",day:"numeric",month:"long"});
+ $("dl").innerHTML=(dayI.length?(editMode?dayI.map(row).join(""):dayI.map(function(i){return'<div class="dc"><span class="c" style="background:'+colr(i)+'">'+esc(i.title)+'</span><span class="mut">'+(i.start?esc(i.start)+(i.end?"–"+esc(i.end):""):"")+(i.kind==="task"?" to-do":"")+"</span>"+(lk(i)?'<span class="pill">Synced</span>':"")+"</div>"}).join("")):'<div class="mut">Nothing on this day.</div>')+(editMode?"":'<p class="mut" style="margin-top:8px">Click a day to see details. Press Edit to change events, colours and lengths.</p>');
+ $("td-h").textContent=$("dl-h").textContent;
+ $("td").innerHTML=dayI.length?dayI.map(row).join(""):'<div class="mut">A free day. Add something above.</div>';
+ var tk=v.filter(function(i){return i.kind==="task"}).sort(function(a,b){return(a.done?1:0)-(b.done?1:0)||a.date.localeCompare(b.date)});
+ $("tl").innerHTML=tk.length?tk.map(row).join(""):'<div class="mut">No to-dos yet.</div>';
+}
+var XK="life-hq-extra",X={goals:[],habits:[],ideas:[]};
+try{addX(JSON.parse(localStorage.getItem(XK)))}catch(e){}
+function addX(o){if(!o)return;Object.keys(X).forEach(function(k){(Array.isArray(o[k])?o[k]:[]).forEach(function(r){if(!r||!r.title||X[k].some(function(v){return v.id===String(r.id)}))return;X[k].push({id:String(r.id),title:String(r.title),pct:Math.min(100,Math.max(0,Number(r.pct)||0)),days:Array.isArray(r.days)?r.days.map(String):[]})})})}
+function saveX(){try{localStorage.setItem(XK,JSON.stringify(X))}catch(e){gst("Could not save: browser storage is blocked or full")}drawX();hqPush()}
+function drawX(){
+ var d=new Date(today+"T00:00"),mon=addD(today,-((d.getDay()+6)%7));
+ Object.keys(X).forEach(function(k){$(k+"-l").innerHTML=X[k].map(function(r,n){var at=' data-k="'+k+'" data-n="'+n+'"',body="";
+  if(k==="goals")body='<progress max="100" value="'+r.pct+'"></progress><div class="add"><span class="mut">'+r.pct+'% done</span><button class="ghost" data-v="-10"'+at+'>−10%</button><button data-v="10"'+at+'>+10%</button></div>';
+  if(k==="habits"){body='<div class="week">';for(var j=0;j<7;j++){var x=addD(mon,j);body+='<button aria-pressed="'+(r.days.indexOf(x)>=0)+'" class="'+(r.days.indexOf(x)>=0?"on":"")+'" data-day="'+x+'"'+at+'>'+"MTWTFSS"[j]+"</button>"}body+="</div>"}
+  return'<div class="card'+(k==="ideas"?" note":"")+'"><div class="ttl"><b>'+esc(r.title)+'</b><button class="ghost" aria-label="Delete" data-del="1"'+at+">✕</button></div>"+body+"</div>"}).join("")||'<p class="mut">Nothing here yet. Add your first one above.</p>'});
+}
+document.querySelector("main").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var z=b.dataset;
+ if(z.x){var i=$(z.x+"-t"),t=i.value.trim();if(!t)return;X[z.x].push({id:uid(),title:t,pct:0,days:[]});i.value="";saveX()}
+ else if(z.k){var r=X[z.k][z.n];if(z.del){if(b.textContent!=="Delete?"){b.textContent="Delete?";return}X[z.k].splice(z.n,1)}else if(z.v)r.pct=Math.min(100,Math.max(0,r.pct+Number(z.v)));else if(z.day){var p=r.days.indexOf(z.day);p<0?r.days.push(z.day):r.days.splice(p,1)}saveX()}
+ else if(z.w){sel=addD(sel,Number(z.w));render()}});
+$("qb").onclick=function(){var t=$("qa").value.trim();if(!t)return;$("a-t").value=t;$("a-d").value=sel;$("add").hidden=false;$("qa").value="";$("a-t").focus()};
+$("q").oninput=function(){var t=this.value.trim().toLowerCase(),f=$("found");f.hidden=!t;if(!t)return;var a=items.concat(X.goals,X.habits,X.ideas).filter(function(i){return String(i.title).toLowerCase().indexOf(t)>=0});f.innerHTML=a.slice(0,20).map(function(i){return'<div class="li"><span>'+esc(i.title)+'</span><small class="mut">'+(i.date||"")+"</small></div>"}).join("")||'<p class="mut">No matches.</p>'};
+drawX();
+function renderHome(){
+ var d=new Date(sel+"T00:00"),mon=addD(sel,-((d.getDay()+6)%7)),f=function(x,o){return new Date(x+"T00:00").toLocaleDateString("en-GB",o)};
+ $("hd").textContent=f(today,{weekday:"long",day:"numeric",month:"long",year:"numeric"});var hr=new Date().getHours();$("hello").textContent=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+ var w="";for(var n=0;n<7;n++){var x=addD(mon,n);w+='<button data-d="'+x+'" class="'+(x===sel?"on":"")+'">'+f(x,{weekday:"short"})+"<b>"+Number(x.slice(8))+"</b></button>"}
+ $("wkx").innerHTML='<button data-w="-7" aria-label="Previous week">‹</button>'+w+'<button data-w="7" aria-label="Next week">›</button>';
+ $("arx").innerHTML=Object.keys(AREAS).map(function(k){var n=items.filter(function(i){return i.area===k&&i.kind==="task"&&!i.done}).length;return'<div style="background:'+AREAS[k][1]+'"><b>'+AREAS[k][0]+"</b><br>"+n+" open to-do"+(n===1?"":"s")+"</div>"}).join("");
+ var li=function(i,left){return'<label class="li">'+left+"<span>"+esc(i.title)+'</span><i style="background:'+colr(i)+'"></i></label>'};
+ var td=sorted(vis().filter(function(i){return i.kind==="task"&&!i.done&&i.date<=sel}));
+ $("htd").innerHTML=td.map(function(i){return li(i,'<input type="checkbox" data-id="'+i.id+'"'+(lk(i)?" disabled":"")+">")}).join("")||'<p class="mut">Nothing due. Use + Add item to plan something.</p>';
+ var ev=sorted(vis().filter(function(i){return i.kind!=="task"&&i.date<=sel&&(i.endDate||i.date)>=sel}));
+ $("hsc").innerHTML=ev.map(function(i){return li(i,'<small class="mut">'+(i.start||"All day")+"</small>")}).join("")||'<p class="mut">Nothing scheduled for this day.</p>';
+}
+$("wkx").onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.d){sel=b.dataset.d;render()}};
+$("htd").onchange=function(e){upd(e.target.dataset.id,{done:true});render()};
+$("plus").onclick=function(){var a=$("add");a.hidden=!a.hidden;if(!a.hidden){$("a-d").value=sel;$("a-t").focus()}};
+function showTab(t){tab=t;$("pt").textContent={home:"Overview",cal:"Calendar",today:"Daily schedule",todo:"To-do list",goals:"Goals",habits:"Habits",ideas:"Ideas",bak:"Sync & backup"}[t];$("chips").hidden=$("note").hidden=["cal","today","todo"].indexOf(t)<0;["home","cal","today","todo","goals","habits","ideas","bak"].forEach(function(k){$("t-"+k).classList.toggle("on",k===t)});[].forEach.call($("nav").children,function(b){b.classList.toggle("on",b.dataset.t===t)})}
+function upd(id,pt){var it=items.find(function(i){return i.id===id});if(!it||lk(it))return;if("endDate"in pt&&pt.endDate&&pt.endDate<(pt.date||it.date))pt.endDate="";if(pt.date&&!("endDate"in pt)&&it.endDate&&it.endDate<pt.date)pt.endDate="";if(it.src){Object.assign(it,pt);srcUpd(it);return}if(it.gid&&!("done"in pt))pt.dirty=true;col.doc(id).update(pt).catch(function(){gst("Could not save")})}
+function shift(id,mins){var it=items.find(function(i){return i.id===id}),s=tm(it.start)==null?540:tm(it.start),e=tm(it.end),pt;s=Math.max(0,Math.min(1410,s+mins));pt={start:ft(s)};if(e!=null)pt.end=ft(Math.max(0,Math.min(1439,e+mins)));upd(id,pt)}
+function swap(id){var l=sorted(vis().filter(function(i){return i.date<=sel&&(i.endDate||i.date)>=sel})),k=l.findIndex(function(i){return i.id===id});if(k<1)return;var a=l[k-1],b=l[k];upd(a.id,{start:b.start||"",end:b.end||""});upd(b.id,{start:a.start||"",end:a.end||""})}
+async function del(id){var it=items.find(function(i){return i.id===id});if(!it||lk(it))return;if(it.src){srcDel(it);return}if(it.gid&&mcp){try{await mcp.callTool(G,"delete_event",{eventId:it.gid,notificationLevel:"NONE"})}catch(e){gst("Could not delete in Google");return}}col.doc(id).delete()}
+document.addEventListener("change",function(e){var r=e.target.closest(".row"),f=e.target.dataset.f;if(!r||!f)return;var o={};o[f]=e.target.type==="checkbox"?e.target.checked:e.target.value;upd(r.dataset.id,o)});
+document.addEventListener("click",function(e){var t=e.target,r=t.closest(".row"),a=t.dataset.a;
+ if(t.dataset.th){setTheme(t.dataset.th);return}
+ if(t.dataset.o){openFile(t.dataset.o);return}if(t.dataset.rc){recon(t.dataset.rc);return}if(t.dataset.rl){pullSrc(t.dataset.rl,true);return}
+ if(r&&t.dataset.sw!==undefined){upd(r.dataset.id,{color:t.dataset.sw});return}
+ if(a&&r){var id=r.dataset.id;if(a==="e+"||a==="e-"){var it2=items.find(function(i){return i.id===id});if(it2){var e2=addD(it2.endDate||it2.date,a==="e+"?1:-1);upd(id,{endDate:e2>it2.date?e2:""})}return}if(a==="up")shift(id,-30);if(a==="dn")shift(id,30);if(a==="sw")swap(id);if(a==="nd"){var it=items.find(function(i){return i.id===id});upd(id,{date:addD(it.date,1)})}if(a==="del"&&window.confirm_ui!==0){r.querySelector("[data-a=del]").dataset.a="del2";t.textContent="Sure?"}else if(a==="del2")del(id);return}
+ if(t.dataset.c){hidden[t.dataset.c]=!hidden[t.dataset.c];render();return}
+ var w=t.closest(".wk");if(w){sel=dayAt(e,w);$("a-d").value=sel;render()}
+ if(t.dataset.t)showTab(t.dataset.t)});
+
+function dayAt(e,w){w=w||(e.target.closest&&e.target.closest(".wk"));if(!w)return null;var r=w.getBoundingClientRect(),cw=(r.width-34)/7,c=Math.max(0,Math.min(6,Math.floor((e.clientX-r.left-34)/cw)));return addD(w.dataset.w,c)}
+var drag=null,dragDay=null;
+function clr(){[].forEach.call(document.querySelectorAll(".over,.drag"),function(n){n.classList.remove("over","drag")})}
+document.addEventListener("dragstart",function(e){var t=e.target;if(!t.closest)return;var r=t.closest("[data-h]")?t.closest(".row"):null;drag=t.dataset.ev||(r&&r.dataset.id)||null;dragDay=t.dataset.ev?dayAt(e,t.closest(".wk")):null;if(drag&&e.dataTransfer){e.dataTransfer.setData("text/plain",drag);e.dataTransfer.effectAllowed="move"}if(r)r.classList.add("drag")});
+document.addEventListener("dragend",function(){drag=null;dragDay=null;clr()});
+document.addEventListener("dragover",function(e){if(!drag)return;var w=e.target.closest&&e.target.closest(".wk"),r=e.target.closest&&e.target.closest(".row");if(w){e.preventDefault();clr();var c=w.querySelector('.day[data-d="'+dayAt(e,w)+'"]');if(c)c.classList.add("over")}else if(r){e.preventDefault();clr();r.classList.add("over")}});
+document.addEventListener("drop",function(e){if(!drag)return;var w=e.target.closest&&e.target.closest(".wk"),r=e.target.closest&&e.target.closest(".row");e.preventDefault();var id=drag,from=dragDay;drag=null;dragDay=null;clr();
+ if(w){var tgt=dayAt(e,w),it0=items.find(function(i){return i.id===id});sel=tgt;if(it0&&!lk(it0)){var dl=dayDiff(from||it0.date,tgt);upd(id,{date:addD(it0.date,dl),endDate:it0.endDate?addD(it0.endDate,dl):""})}else render();return}
+ if(r&&r.dataset.id!==id){var a=items.find(function(i){return i.id===id}),b=items.find(function(i){return i.id===r.dataset.id});if(a&&b&&!lk(a)&&!lk(b)){var as=a.start||"",ae=a.end||"";upd(a.id,{start:b.start||"",end:b.end||"",date:b.date});upd(b.id,{start:as,end:ae,date:a.date})}}});
+$("cedit").onclick=function(){editMode=!editMode;render()};
+$("ctoday").onclick=function(){view=new Date();sel=today;$("a-d").value=sel;render();sync()};
+$("pv").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);render();sync()};
+$("nx").onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render();sync()};
+$("dp").onclick=function(){sel=addD(sel,-1);$("a-d").value=sel;render()};
+$("dn").onclick=function(){sel=addD(sel,1);$("a-d").value=sel;render()};
+$("a-a").innerHTML=aopts("other");$("a-d").value=sel;
+$("a-b").onclick=function(){var t=$("a-t").value.trim(),d=$("a-d").value;if(!t||!d||!col)return;var k=$("a-k").value,ed=$("a-ed").value,ar=$("a-a").value,F=FILES[ar];if(F&&F.ok&&k==="event"){srcAdd(ar,{title:t,date:d,endDate:ed>d?ed:""});$("a-t").value="";$("a-ed").value="";return}
+ col.add({kind:k,title:t,area:$("a-a").value,date:d,endDate:(k==="event"&&ed>d?ed:""),start:$("a-s").value,end:$("a-e").value,done:false,gid:null,pushed:false,dirty:false}).then(function(){$("a-t").value="";$("a-ed").value="";sync()}).catch(function(){gst("Could not save")})};
+var KEY="life-hq-v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items.filter(function(i){return!i.src})));gst(HQ.h?"Saving…":"Saved in this browser");hqPush()}catch(e){gst("Could not save: browser storage is blocked or full")}}
+try{var raw=localStorage.getItem(KEY);if(raw){var pr=JSON.parse(raw);if(Array.isArray(pr))items=pr}}catch(e){}
+function uid(){return"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+col={add:function(o){o.id=uid();items.push(o);save();render();return Promise.resolve()},doc:function(id){return{update:function(pt){var it=items.find(function(i){return i.id===id});if(it)Object.assign(it,pt);save();render();return Promise.resolve()},delete:function(){items=items.filter(function(i){return i.id!==id});save();render();return Promise.resolve()}}}};
+var bk=$("bk");
+function clean(o){var k=AREAS[o.area]?o.area:"other";return{id:String(o.id||uid()),kind:o.kind==="task"?"task":"event",color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color:"",title:String(o.title||"(no title)"),area:k,date:/^\d{4}-\d{2}-\d{2}$/.test(o.date)?o.date:today,endDate:/^\d{4}-\d{2}-\d{2}$/.test(o.endDate)&&o.endDate>o.date?o.endDate:"",start:/^\d{2}:\d{2}$/.test(o.start)?o.start:"",end:/^\d{2}:\d{2}$/.test(o.end)?o.end:"",done:!!o.done,gid:o.gid||null,pushed:!!o.pushed,dirty:false,uid:o.uid?String(o.uid):undefined}}
+function merge(a){var n=0;a.forEach(function(o){if(!o||typeof o!=="object")return;var c=clean(o);if(items.some(function(i){return i.id===c.id||(c.uid&&i.uid===c.uid)}))return;items.push(c);n++});save();render();gst("Imported "+n+" new item"+(n===1?"":"s"))}
+async function dl(name,data){try{var d=window.claude&&await claude.use("downloads");if(!d){var u=URL.createObjectURL(new Blob([data],{type:"text/plain"})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1000);return}await d.save({filename:name,data:data})}catch(e){gst("Download was not saved")}}
+function ics(){var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Life HQ//EN"],z=function(s){return s.replace(/-/g,"")},e2=function(t){return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")};
+ items.filter(function(i){return i.kind==="event"}).forEach(function(i){L.push("BEGIN:VEVENT","UID:"+(i.uid||i.id)+"@lifehq","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"SUMMARY:"+e2(i.title),"CATEGORIES:"+AREAS[i.area][0]);
+  if(i.start){var en=i.end&&i.end>i.start?i.end:ft(Math.min(1439,tm(i.start)+60));L.push("DTSTART:"+z(i.date)+"T"+i.start.replace(":","")+"00","DTEND:"+z(i.endDate>i.date?i.endDate:i.date)+"T"+(i.endDate>i.date?(i.end||i.start):en).replace(":","")+"00")}else L.push("DTSTART;VALUE=DATE:"+z(i.date),"DTEND;VALUE=DATE:"+z(addD(i.endDate>i.date?i.endDate:i.date,1)));L.push("END:VEVENT")});
+ L.push("END:VCALENDAR");return L.join("\r\n")}
+function pdt(v,p){var m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z?))?$/);if(!m)return null;if(!m[4])return{d:m[1]+"-"+m[2]+"-"+m[3],t:""};if(m[7]){var d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));return{d:ds(d),t:p(d.getHours())+":"+p(d.getMinutes())}}return{d:m[1]+"-"+m[2]+"-"+m[3],t:m[4]+":"+m[5]}}
+function impIcs(t){var u=t.replace(/\r?\n[ \t]/g,"").split(/\r?\n/),cur=null,out=[];u.forEach(function(l){if(l==="BEGIN:VEVENT")cur={};else if(l==="END:VEVENT"){if(cur&&cur.s)out.push(cur);cur=null}else if(cur){var k=l.indexOf(":");if(k<0)return;var nm=l.slice(0,k).split(";")[0],v=l.slice(k+1);if(nm==="SUMMARY")cur.t=v.replace(/\\([,;nN\\])/g,function(a,c){return c==="n"||c==="N"?"\n":c});if(nm==="UID")cur.u=v;if(nm==="DTSTART")cur.s=pdt(v,p);if(nm==="DTEND")cur.e=pdt(v,p)}});
+ merge(out.filter(function(o){return o.s}).map(function(o){var timed=!!o.s.t;return{kind:"event",title:o.t||"(no title)",area:"other",date:o.s.d,start:o.s.t,endDate:timed?(o.e&&o.e.d>o.s.d?o.e.d:""):(o.e&&addD(o.e.d,-1)>o.s.d?addD(o.e.d,-1):""),end:timed&&o.e?o.e.t:"",uid:o.u,pushed:true}}))}
+function impText(t){t=t.trim();if(!t)return;if(t.indexOf("BEGIN:VCALENDAR")>=0){impIcs(t);return}try{var o=JSON.parse(t);addX(o.extra);saveX();merge(Array.isArray(o)?o:o.items||[])}catch(e){gst("That does not look like a backup or calendar file")}}
+$("ex").onclick=function(){bk.value=JSON.stringify({app:"life-hq",v:1,items:items.filter(function(i){return!i.src}),extra:X},null,1)};
+$("cp").onclick=function(){if(!bk.value)$("ex").onclick();try{navigator.clipboard.writeText(bk.value).then(function(){gst("Copied")},function(){gst("Copy blocked. Select the text and copy by hand.")})}catch(e){gst("Copy blocked. Select the text and copy by hand.")}};
+$("dlf").onclick=function(){if(!bk.value)$("ex").onclick();dl("life-hq-backup-"+today+".json",bk.value)};
+$("xi").onclick=function(){bk.value=ics();dl("life-hq-"+today+".ics",bk.value)};
+$("im").onclick=function(){impText(bk.value)};
+$("fi").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){impText(String(r.result))};r.readAsText(f);this.value=""};
+var mcp=null;
+async function sync(){
+ if(busy||!mcp)return;busy=true;gst("Syncing…");
+ try{
+  var lo=ds(new Date(view.getFullYear(),view.getMonth()-1,1)),hi=ds(new Date(view.getFullYear(),view.getMonth()+2,1));
+  var r=await mcp.callTool(G,"list_events",{startTime:lo+"T00:00:00",endTime:hi+"T00:00:00",orderBy:"startTime",pageSize:250,eventType:["DEFAULT","FROM_GMAIL"]},{cache:false});
+  var o=r.payload;if(!o&&r.content&&r.content[0]&&r.content[0].text){try{o=JSON.parse(r.content[0].text)}catch(x){}}
+  if(!o||typeof o!=="object")throw new Error("unreadable reply");
+  var ev=Array.isArray(o.events)?o.events:[],seen={},cur=items.slice();
+  for(var e of ev){if(e.status==="cancelled"||!e.start)continue;seen[e.id]=1;var gi=/;id=(wed|stk)-/.exec(e.description||"");if(gi&&((gi[1]==="wed"&&FILES.wedding.ok)||(gi[1]==="stk"&&FILES.sticker.ok)))continue;
+   var al=!!e.start.date,d=al?e.start.date:String(e.start.dateTime).slice(0,10),s=al?"":String(e.start.dateTime).slice(11,16),en=(!al&&e.end&&e.end.dateTime)?String(e.end.dateTime).slice(11,16):"";
+   var ed2="";if(al){var ee=e.end&&e.end.date?addD(e.end.date,-1):"";ed2=ee>d?ee:""}else if(e.end&&e.end.dateTime){var ee2=String(e.end.dateTime).slice(0,10);ed2=ee2>d?ee2:""}
+   var m=((e.description||"").match(/LifeHQ:(\w+)/)||[])[1],t=e.summary||"(no title)",tk=/;task/.test(e.description||""),dsc=/;id=/.test(e.description||"")?e.description:"";
+   var ex=cur.find(function(i){return i.gid===e.id})||cur.find(function(i){return !i.gid&&i.pushed&&i.kind==="event"&&i.title===t&&i.date===d&&(i.start||"")===s});
+   if(!ex)col.add({kind:tk?"task":"event",desc:dsc,title:t,area:AREAS[m]?m:"other",date:d,endDate:ed2,start:s,end:en,done:false,gid:e.id,pushed:true,dirty:false});
+   else if(!ex.gid)col.doc(ex.id).update({gid:e.id,pushed:true});
+   else if(!ex.dirty&&(ex.title!==t||ex.date!==d||(ex.start||"")!==s||(ex.end||"")!==en||(ex.endDate||"")!==ed2||(ex.desc||"")!==dsc))col.doc(ex.id).update({desc:dsc,area:AREAS[m]?m:"other",title:t,date:d,endDate:ed2,start:s,end:en})}
+  for(var i of cur){
+   if(i.gid&&!seen[i.gid]&&!i.dirty&&i.date>=lo&&i.date<hi){col.doc(i.id).delete();continue}
+   if(i.kind!=="event"||lk(i))continue;
+   var s2=i.start||"",e2=i.end||"",body={summary:i.title,description:"LifeHQ:"+i.area,notificationLevel:"NONE"};
+   var ed3=i.endDate&&i.endDate>i.date?i.endDate:i.date;if(s2){body.startTime=i.date+"T"+s2+":00";body.endTime=ed3+"T"+(ed3===i.date?(e2&&e2>s2?e2:ft(Math.min(1439,tm(s2)+60))):(e2||s2))+":00"}else{body.startTime=i.date+"T00:00:00";body.endTime=addD(ed3,1)+"T00:00:00";body.allDay=true}
+   if(!i.gid&&!i.pushed){await mcp.callTool(G,"create_event",body);col.doc(i.id).update({pushed:true})}
+   else if(i.gid&&i.dirty){body.eventId=i.gid;await mcp.callTool(G,"update_event",body);col.doc(i.id).update({dirty:false})}}
+  gst("Synced "+new Date().toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"}))
+ }catch(x){gst(x&&(x.code==="needs_reauth"||x.code==="server_not_connected")?"Reconnect Google Calendar in Claude":"Sync problem: "+((x&&x.message)||"unknown"))}
+ busy=false}
+$("syn").onclick=function(){if(mcp)sync();else gst("Google sync needs this page opened in Claude with Google Calendar connected")};
+(async function(){try{mcp=window.claude?await claude.use("mcp"):null}catch(e){}
+ if(mcp){sync();setInterval(sync,300000)}else gst("Saved in this browser (Google sync unavailable here)")})();
+/* Google Drive (token flow, same method as the reno app) */
+var dvTok=null,dvExp=0,dvFailT=0;
+function dvCid(){return localStorage.getItem("dv-cid")||""}
+function dvWait(){return new Promise(function(r){var t=setInterval(function(){if(window.google&&google.accounts){clearInterval(t);r()}},100);setTimeout(function(){clearInterval(t);r()},4000)})}
+function dvToken(interactive){return new Promise(function(res,rej){
+ if(dvTok&&Date.now()<dvExp-60000)return res(dvTok);
+ if(!interactive&&Date.now()-dvFailT<60000)return rej(new Error("sign-in needed"));
+ if(!window.google||!google.accounts)return rej(new Error("Google sign-in did not load (check your internet)"));
+ var fail=function(m){dvFailT=Date.now();rej(new Error(m))};
+ google.accounts.oauth2.initTokenClient({client_id:dvCid(),scope:"https://www.googleapis.com/auth/drive",callback:function(r){if(r.access_token){dvTok=r.access_token;dvExp=Date.now()+(+r.expires_in||3600)*1000;dvFailT=0;res(dvTok)}else fail(r.error||"no token")},error_callback:function(e){fail(e.type||"popup blocked")}}).requestAccessToken({prompt:""})})}
+async function dvApi(url,opt){var t=await dvToken(false),r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:"Bearer "+t},(opt&&opt.headers)||{})}));if(!r.ok)throw new Error("Drive error "+r.status);return r}
+function dvAdapter(id,name){var U="https://www.googleapis.com/drive/v3/files/"+id;return{name:"Drive: "+name,
+ getFile:async function(){var m=await(await dvApi(U+"?fields=modifiedTime&supportsAllDrives=true")).json();return{lastModified:Date.parse(m.modifiedTime),text:async function(){return(await dvApi(U+"?alt=media&supportsAllDrives=true")).text()}}},
+ createWritable:async function(){var b="";return{write:async function(t){b=t},close:async function(){await dvApi("https://www.googleapis.com/upload/drive/v3/files/"+id+"?uploadType=media&supportsAllDrives=true",{method:"PATCH",headers:{"Content-Type":"application/json"},body:b})}}},
+ queryPermission:async function(){return dvTok&&Date.now()<dvExp-60000?"granted":"prompt"},
+ requestPermission:async function(){try{await dvToken(true);return"granted"}catch(e){return"denied"}}}}
+async function dvFind(name){var q=encodeURIComponent("name='"+name+"' and trashed=false"),j=await(await dvApi("https://www.googleapis.com/drive/v3/files?q="+q+"&orderBy=modifiedTime%20desc&fields=files(id,name)&pageSize=10&supportsAllDrives=true&includeItemsFromAllDrives=true")).json();return j.files&&j.files.length?j.files[0].id:null}
+async function dvCreate(name,content){var b="lhqbound",body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name:name,mimeType:"application/json"})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+content+"\r\n--"+b+"--",j=await(await dvApi("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:body})).json();return j.id}
+function dvmsg(t){var e=$("dvmsg");if(e)e.textContent=t}
+function cm(t){var e=$("cmsg");if(e)e.textContent=t}
+async function findDash(){for(var k of Object.keys(FILES)){var F=FILES[k],id=await dvFind(F.f);if(id){localStorage.setItem("dv-id-"+k,id);F.h=dvAdapter(id,F.f);await pullSrc(k,true)}else fst(k,"No "+F.f+" in Drive yet. Create it in that dashboard first.")}}
+async function dvStart(create){try{
+ if(location.protocol.indexOf("http")!==0){cm("Google Drive sync only works on the hosted app address, not a file on your computer.");return}
+ var c=$("dvcid").value.trim();localStorage.setItem("dv-cid",c);if(!c){cm("Paste your Google client ID first.");return}
+ await dvWait();await dvToken(true);var id;
+ if(create)id=await dvCreate("life-hq-data.json",hqSnap());else{id=await dvFind("life-hq-data.json");if(!id){cm("No life-hq-data.json found in your Drive. Create it first, or ask for it to be shared with you as Editor.");return}}
+ localStorage.setItem("dv-id-hq",id);HQ.dv=1;HQ.h=dvAdapter(id,"life-hq-data.json");await hqPull(true,true);await findDash()}catch(e){cm("Google sign-in or Drive failed: "+e.message)}}
+async function dvDash(){try{
+ if(location.protocol.indexOf("http")!==0){dvmsg("Google Drive sync only works on the hosted app address.");return}
+ var c=$("dvcid").value.trim();if(c)localStorage.setItem("dv-cid",c);if(!dvCid()){dvmsg("Paste your Google client ID under Shared file first.");return}
+ await dvWait();await dvToken(true);dvmsg("Looking for your files…");await findDash();dvmsg("Done.")}catch(e){dvmsg("Google sign-in or Drive failed: "+e.message)}}
+/* Life HQ's own data (items, goals, habits, ideas, theme) in one file so every device matches */
+var HQ={st:"Not connected",busy:false,dirty:false,mod:0,h:null,t:null,rec:false,dv:0};
+var THEMES=[["auto","Auto","#d9482b"],["cream","Cream","#e9a23b"],["sage","Sage","#4f7a4a"],["blush","Blush","#c4506a"],["sky","Sky","#3a76b5"],["lavender","Lavender","#7a5cc0"],["mono","Mono","#1f1f1f"],["night","Night","#2b251f"]];
+function curTheme(){return document.documentElement.dataset.theme||"auto"}
+function drawThemes(){var c=curTheme();$("themes").innerHTML=THEMES.map(function(t){return'<button type="button" data-th="'+t[0]+'" title="'+t[1]+' theme" aria-label="'+t[1]+' theme" aria-pressed="'+(t[0]===c)+'" style="background:'+t[2]+'"></button>'}).join("")}
+function setTheme(t,remote){if(!THEMES.some(function(x){return x[0]===t}))return;document.documentElement.dataset.theme=t;try{localStorage.setItem("lhq-theme",t)}catch(e){}var m=document.querySelector("meta[name=theme-color]");if(m)try{m.content=getComputedStyle(document.body).backgroundColor||m.content}catch(e){}drawThemes();if(!remote)hqPush()}
+function hqSnap(){return JSON.stringify({app:"life-hq",v:2,theme:curTheme(),X:X,items:items.filter(function(i){return!i.src})},null,1)}
+function hqStat(t,rec){HQ.st=t;HQ.rec=!!rec;var p=$("hqpill");if(p)p.textContent=t;var r=$("b-rec"),l=$("b-rel");if(r)r.hidden=!rec;if(l)l.hidden=!HQ.h;if(rec){var d=$("sf");if(d)d.open=true}var g=$("gst");if(g&&HQ.h)g.textContent=/^Connected/.test(t)?"Synced to Drive":t;fview()}
+async function hqWrite(){HQ.busy=true;try{var w=await HQ.h.createWritable();await w.write(hqSnap());await w.close();HQ.mod=(await HQ.h.getFile()).lastModified;HQ.dirty=false;hqStat("Connected · "+HQ.h.name)}catch(e){hqStat("Couldn’t save to the file",true)}finally{HQ.busy=false}}
+function hqPush(){if(!HQ.h)return;HQ.dirty=true;clearTimeout(HQ.t);HQ.t=setTimeout(hqWrite,600)}
+async function hqPull(force,merge){if(!HQ.h||HQ.busy||HQ.dirty)return;try{var f=await HQ.h.getFile();if(!force&&f.lastModified===HQ.mod)return;var t=await f.text();HQ.mod=f.lastModified;var d=t.trim()?JSON.parse(t):null;if(d&&(d.app!=="life-hq"||!Array.isArray(d.items)))throw 0;
+ var rem=d?d.items:[],loc=items.filter(function(i){return!i.src}),next=merge?rem.concat(loc.filter(function(i){return!rem.some(function(r){return r.id===i.id})})):rem;
+ items=items.filter(function(i){return i.src}).concat(next);try{localStorage.setItem(KEY,JSON.stringify(next))}catch(e){}
+ if(d&&d.X){if(!merge)X={goals:[],habits:[],ideas:[]};addX(d.X);try{localStorage.setItem(XK,JSON.stringify(X))}catch(e){}drawX()}
+ if(d&&d.theme&&!merge)setTheme(d.theme,true);
+ render();hqStat("Connected · "+HQ.h.name);if(merge||!d)hqPush()}catch(e){hqStat("Can’t read file",true)}}
+var FT=[{description:"Dashboard data",accept:{"application/json":[".json"]}}],FILES={hdb:{n:"HDB reno",f:"reno-data.json"},wedding:{n:"Wedding",f:"wedding-data.json"},sticker:{n:"Stickers",f:"sticker-data.json"}};
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open("life-hq",1);r.onupgradeneeded=function(){r.result.createObjectStore("h")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+async function hput(k,h){try{(await idb()).transaction("h","readwrite").objectStore("h").put(h,k)}catch(e){}}
+async function hget(k){try{var d=await idb();return await new Promise(function(r){var q=d.transaction("h").objectStore("h").get(k);q.onsuccess=function(){r(q.result||null)};q.onerror=function(){r(null)}})}catch(e){return null}}
+async function perm(h,ask){try{var o={mode:"readwrite"};if(await h.queryPermission(o)==="granted")return true;return!!ask&&(await h.requestPermission(o))==="granted"}catch(e){return false}}
+function fview(){var el=$("lf");if(!el)return;var fp=!!window.showOpenFilePicker;el.innerHTML=Object.keys(FILES).map(function(k){var F=FILES[k];return'<div class="frow"><b style="min-width:100px">'+F.n+'</b><span class="pill">'+esc(F.st||"Not connected")+"</span>"+(fp?'<button class="ghost" data-o="'+k+'">'+(F.h?"Choose another file":"Open file")+"</button>":"")+(F.rec?'<button data-rc="'+k+'">Reconnect</button>':"")+(F.h?'<button class="ghost" data-rl="'+k+'">Reload now</button>':"")+'<span class="mut">'+esc(F.f)+"</span></div>"}).join("")}
+function fst(k,t,rec){var F=FILES[k];F.st=t;F.rec=!!rec;fview()}
+function ex(src,sid,t,d,kind){return{id:src+":"+sid,src:src,sid:sid,kind:kind,title:String(t),date:d,endDate:"",start:"",end:"",area:src,color:"",done:false,pushed:true}}
+function rox(src,sid,t,d,done){var o=ex(src,sid,t,d,"event");o.ro=true;o.done=!!done;return o}
+function extH(S){var o=[];(S.events||[]).forEach(function(x){if(!x.date)return;var i=ex("hdb","ev:"+x.id,x.title,x.date,"event");i.endDate=x.end&&x.end>x.date?x.end:"";i.color=x.color||"";o.push(i)});
+ (S.deliv||[]).forEach(function(x){if(x.date)o.push(rox("hdb","dv:"+x.id,"Delivery: "+x.item,x.date,x.status==="Delivered"))});
+ (S.waiting||[]).forEach(function(x){var d=x.due2||x.due;if(!x.d&&d)o.push(rox("hdb","wt:"+x.id,(x.due2?"Revised due: ":"Due: ")+x.who+" – "+x.t,d))});
+ var P=S.phases||{};Object.keys(P.dates||{}).forEach(function(n){if(P.dates[n]&&(P.items||[]).indexOf(n)>=0)o.push(rox("hdb","ph:"+n,"Phase starts: "+n,P.dates[n]))});
+ (S.vouchers||[]).forEach(function(v){if(!v.used&&v.exp)o.push(rox("hdb","vo:"+v.id,"Voucher expires: "+v.name,v.exp))});return o}
+function extW(S){var o=[];(S.events||[]).forEach(function(x){if(x.d&&x.t)o.push(ex("wedding","ev:"+x.id,x.t,x.d,"event"))});(S.tasks||[]).forEach(function(x){if(x.d&&x.t&&!x.done)o.push(ex("wedding","tk:"+x.id,x.t,x.d,"task"))});if(S.date){var w=rox("wedding","day","Wedding day",S.date);o.push(w)}return o}
+function extS(S){var o=(S.events||[]).filter(function(x){return x.date&&x.title}).map(function(x){return ex("sticker","ev:"+x.id,x.title,x.date,"event")});(S.posts||[]).forEach(function(p){if(p.due&&p.title)o.push(ex("sticker","pd:"+p.id,p.title,p.due,"task"))});return o}
+function dupG(i){var m=/;id=(wed|stk)-/.exec(i.desc||"");return!!m&&((m[1]==="wed"&&FILES.wedding.ok)||(m[1]==="stk"&&FILES.sticker.ok))}
+function rebuild(){var o=[];Object.keys(FILES).forEach(function(k){var F=FILES[k];if(F.ok&&F.root)o=o.concat(k==="hdb"?extH(F.root):k==="wedding"?extW(F.root):extS(F.root))});items=items.filter(function(i){return!i.src&&!dupG(i)}).concat(o);render()}
+async function pullSrc(k,force){var F=FILES[k];if(!F.h||F.busy)return;try{var f=await F.h.getFile();if(!force&&f.lastModified===F.mod)return;var t=await f.text();F.mod=f.lastModified;if(!t.trim()){fst(k,"File is empty so far");return}var d=JSON.parse(t),r=k==="hdb"?d:(d&&d.S);if(!r||typeof r!=="object"||(k==="hdb"&&!Array.isArray(d.exp)))throw 0;F.root=r;F.ok=true;fst(k,"Connected · "+F.h.name);rebuild()}catch(e){F.ok=false;fst(k,"Can’t read file",true)}}
+function pullAll(){Object.keys(FILES).forEach(function(k){pullSrc(k)})}
+var wq=Promise.resolve();
+function wr(k,fn){wq=wq.then(async function(){var F=FILES[k];if(!F.h)return;F.busy=true;try{var f=await F.h.getFile(),d=JSON.parse(await f.text()),r=k==="hdb"?d:d.S;if(!r)throw 0;fn(r);var w=await F.h.createWritable();await w.write(JSON.stringify(d,null,1));await w.close();F.mod=(await F.h.getFile()).lastModified;F.root=r;F.ok=true;fst(k,"Connected · "+F.h.name)}catch(e){fst(k,"Couldn’t save to the file",true);gst("Could not save to the "+F.n+" file. Reconnect it under Sync & backup.")}finally{F.busy=false}}).then(rebuild,rebuild)}
+function fe(a,id){return(a||[]).find(function(y){return String(y.id)===id})}
+function srcUpd(it){var k=it.src,p=it.sid.split(":"),ty=p[0],id=p.slice(1).join(":");render();wr(k,function(S){var x;
+ if(k==="hdb"&&ty==="ev"){x=fe(S.events,id);if(x){x.title=it.title;x.date=it.date;x.end=it.endDate||it.date;if(it.color)x.color=it.color;else delete x.color}}
+ else if(k==="wedding"&&ty==="ev"){x=fe(S.events,id);if(x){x.t=it.title;x.d=it.date}}
+ else if(k==="wedding"&&ty==="tk"){x=fe(S.tasks,id);if(x){x.t=it.title;x.d=it.date;x.done=!!it.done}}
+ else if(k==="sticker"&&ty==="ev"){x=fe(S.events,id);if(x){x.title=it.title;x.date=it.date}}else if(k==="sticker"&&ty==="pd"){x=fe(S.posts,id);if(x){x.title=it.title;x.due=it.date}}})}
+function srcDel(it){var k=it.src,p=it.sid.split(":"),ty=p[0],id=p.slice(1).join(":");items=items.filter(function(i){return i!==it});render();wr(k,function(S){
+ if(ty==="ev")S.events=(S.events||[]).filter(function(y){return String(y.id)!==id});else if(ty==="tk")S.tasks=(S.tasks||[]).filter(function(y){return String(y.id)!==id});else if(ty==="pd"){var q=fe(S.posts,id);if(q)q.due=""}})}
+function srcAdd(k,r){wr(k,function(S){var id="l"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);S.events=S.events||[];
+ if(k==="hdb")S.events.push({id:Date.now()*1000+Math.floor(Math.random()*1000),title:r.title,date:r.date,end:r.endDate||r.date,note:""});
+ else if(k==="wedding")S.events.push({id:id,t:r.title,d:r.date,o:""});
+ else S.events.push({id:id,date:r.date,title:r.title})})}
+async function openFile(k){try{var a=await showOpenFilePicker({types:FT});FILES[k].h=a[0];await hput(k,a[0]);await pullSrc(k,true)}catch(e){if(e.name!=="AbortError")fst(k,"Couldn’t open the file: "+e.message)}}
+async function recon(k){if(k==="hq"){if(HQ.h&&await perm(HQ.h,true))await hqPull(true);return}var F=FILES[k],h=F.h||await hget(k);if(h&&await perm(h,true)){F.h=h;await pullSrc(k,true)}}
+(async function(){fview();$("dvcid").value=dvCid();$("dv-new").onclick=function(){dvStart(true)};$("dv-find").onclick=function(){dvStart(false)};$("dv-dash").onclick=dvDash;$("b-rec").onclick=function(){recon("hq")};$("b-rel").onclick=function(){hqPull(true)};
+ if(!window.showOpenFilePicker){$("b-new").hidden=true;$("b-open").hidden=true}
+ $("b-new").onclick=async function(){try{HQ.dv=0;HQ.h=await showSaveFilePicker({suggestedName:"life-hq-data.json",types:FT});await hput("hq",HQ.h);await hqWrite()}catch(e){if(e.name!=="AbortError")cm("Couldn’t create the file: "+e.message)}};
+ $("b-open").onclick=async function(){try{var a=await showOpenFilePicker({types:FT});HQ.dv=0;HQ.h=a[0];await hput("hq",a[0]);await hqPull(true,true)}catch(e){if(e.name!=="AbortError")cm("Couldn’t open the file: "+e.message)}};
+ drawThemes();if(!window.claude)$("syn").style.display="none";
+ if(window.showOpenFilePicker){for(var k of Object.keys(FILES)){var h=await hget(k);if(h){FILES[k].h=h;if(await perm(h,false))await pullSrc(k,true);else fst(k,"Needs permission",true)}}
+  var hh=await hget("hq");if(hh){HQ.h=hh;if(await perm(hh,false))await hqPull(true,false);else hqStat("Needs permission",true)}}
+ if(dvCid()){for(var k2 of Object.keys(FILES)){var id=localStorage.getItem("dv-id-"+k2);if(id&&!FILES[k2].h)FILES[k2].h=dvAdapter(id,FILES[k2].f)}
+  var hid=localStorage.getItem("dv-id-hq");if(hid&&!HQ.h){HQ.h=dvAdapter(hid,"life-hq-data.json");HQ.dv=1}
+  if(HQ.dv||Object.keys(FILES).some(function(k){return FILES[k].h&&!FILES[k].ok})){await dvWait();try{await dvToken(false);for(var k3 of Object.keys(FILES)){if(FILES[k3].h&&!FILES[k3].ok)await pullSrc(k3,true)}if(HQ.dv)await hqPull(true,false)}catch(e){Object.keys(FILES).forEach(function(k4){if(FILES[k4].h&&!FILES[k4].ok)fst(k4,"Needs sign-in",true)});if(HQ.dv)hqStat("Needs sign-in",true)}}}
+ setInterval(function(){pullAll();hqPull()},4000);addEventListener("focus",function(){pullAll();hqPull()})})();
+loaded=true;
+render();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>
